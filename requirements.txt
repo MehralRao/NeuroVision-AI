@@ -1,0 +1,11 @@
+tensorflow==2.21.0
+keras==3.13.2
+numpy
+opencv-python-headless
+Pillow
+gradio
+scikit-learn
+pandas
+matplotlib
+joblib
+kagglehub
