@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,Specificity,F1 Score,ROC-AUC
+EfficientNetB3,0.8571,0.9048,0.8636,0.8462,0.8837,0.9056
+EfficientNetB3 + SVM,0.7429,0.7600,0.8636,0.5385,0.8085,0.8566
+EfficientNetB3 + Decision Tree,0.7714,0.8182,0.8182,0.6923,0.8182,0.7657
