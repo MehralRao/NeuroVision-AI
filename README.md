@@ -30,14 +30,20 @@ The CNN correctly classified 30 of 35 held-out images (11 true negatives, 19 tru
 
 ## Run locally
 
-Python 3.11–3.13 with compatible TensorFlow installation. Install dependencies, place the trained model `best_model.keras` next to `app.py` (model release pending), then run:
+Python 3.11–3.13 with compatible TensorFlow installation. Clone the repository, install dependencies, and run:
 
 ```bash
+git clone https://github.com/MehralRao/NeuroVision-AI.git
+cd NeuroVision-AI
 pip install -r requirements.txt
 python app.py
 ```
 
-The notebook documents training and the three-model comparison. The Gradio demo uses the CNN, Grad-CAM and classical CV visualizations.
+On first launch, the app downloads the trained model and verifies its SHA-256 digest. Internet access is required for this initial download. Alternatively, [download the model manually](https://github.com/MehralRao/NeuroVision-AI/releases/download/v1.0.0/best_model.keras) and place it beside `app.py`.
+
+[Model release v1.0.0](https://github.com/MehralRao/NeuroVision-AI/releases/tag/v1.0.0)
+
+The [notebook](NeuroVision_AI.ipynb) documents training and the three-model comparison. The saved [SVM](svm_model.joblib) and [Decision Tree](decision_tree.joblib) classifiers are available for feature-based inference. The Gradio demo uses the CNN, Grad-CAM and classical CV visualizations.
 
 ## Ethics and limitations
 
