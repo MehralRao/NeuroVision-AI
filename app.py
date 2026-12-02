@@ -1,10 +1,23 @@
 from pathlib import Path
+import hashlib
+from urllib.request import urlretrieve
 import tensorflow as tf
 import numpy as np
 import cv2
 import gradio as gr
 
 model_path = Path(__file__).with_name("best_model.keras")
+if not model_path.exists():
+    temporary = model_path.with_suffix(".download")
+    try:
+        urlretrieve("https://github.com/MehralRao/NeuroVision-AI/releases/download/v1.0.0/best_model.keras", temporary)
+        with temporary.open("rb") as f:
+            actual = hashlib.file_digest(f, "sha256").hexdigest()
+        if actual != "5104de6e2da06da3f30142aa4322cac9103063ce7a5917c3853bca3fd276f1c9":
+            raise RuntimeError("Downloaded model checksum mismatch.")
+        temporary.replace(model_path)
+    finally:
+        temporary.unlink(missing_ok=True)
 model = tf.keras.models.load_model(model_path, compile=False)
 backbone = model.get_layer("efficientnetb3")
 cam_backbone = tf.keras.Model(backbone.input, backbone.get_layer("top_activation").output)
